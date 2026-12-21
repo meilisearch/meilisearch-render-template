@@ -12,6 +12,9 @@ Deploy **[Meilisearch](https://www.meilisearch.com/)**, the fast open-source sea
 
 </div>
 
+> [!TIP]
+> **Want a managed option instead?** [Meilisearch Cloud](https://www.meilisearch.com/cloud) runs Meilisearch for you, with a web dashboard, managed upgrades and backups, and monitoring built in. [Compare the two options below](#ready-for-more-try-meilisearch-cloud).
+
 ## What you get
 
 | Resource | Type | Plan | Notes |
@@ -60,6 +63,29 @@ curl -s -X POST "$MEILI_URL/indexes/movies/search" \
   -H "Content-Type: application/json" \
   --data '{"q":"wondre"}'
 ```
+
+## Ready for more? Try Meilisearch Cloud
+
+This template is a quick way to run open-source Meilisearch on infrastructure you control. But you are the operator: you size the instance, plan upgrades, manage backups and keys, and watch for problems.
+
+**[Meilisearch Cloud](https://www.meilisearch.com/cloud)** is the fully managed version, built by the team that makes Meilisearch. It's the natural next step when search becomes part of your product.
+
+| | This template on Render | Meilisearch Cloud |
+| --- | --- | --- |
+| **Setup** | One-click Blueprint | Create a project in the Cloud dashboard |
+| **Upgrades** | Manual: dump, change the image tag, re-import | Managed for you |
+| **Backups** | Render disk snapshots and manual dumps | Managed for you |
+| **Dashboard** | API and `curl` only (production mode disables the built-in preview) | Web dashboard for indexes, settings, API keys and search preview |
+| **Monitoring** | Render service metrics | Search analytics and monitoring for your project |
+| **Scaling** | Resize the plan and disk yourself; one instance per disk | Pick and change resources from the dashboard |
+| **Team access** | Shared master key | Invite teammates to your organization |
+| **Support** | Community | Support from the Meilisearch team |
+
+Already running on Render? You can move your data with a [dump](https://www.meilisearch.com/docs/learn/data_backup/dumps): create one here, then import it into your Cloud project. Your application code keeps working because the API is the same. You only change the URL and API keys.
+
+<p>
+  <a href="https://www.meilisearch.com/cloud"><strong>Start with Meilisearch Cloud →</strong></a>
+</p>
 
 ## Configuration
 
