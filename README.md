@@ -13,7 +13,7 @@ Deploy **[Meilisearch](https://www.meilisearch.com/)**, the fast open-source sea
 </div>
 
 > [!TIP]
-> **Running search in production?** [Meilisearch Cloud](https://www.meilisearch.com/cloud?utm_source=github&utm_medium=referral&utm_campaign=render-template&utm_content=top-tip) is the fully managed way to run Meilisearch. It includes a dashboard with chat and merchandising rules, built-in infrastructure and performance monitoring with alerts, one-click upgrades, and an enterprise SLA. [See how it compares](#ready-for-more-try-meilisearch-cloud).
+> **Running search in production?** [Meilisearch Cloud](https://www.meilisearch.com/cloud?utm_source=github&utm_medium=referral&utm_campaign=render-template&utm_content=top-tip) is the fully managed way to run Meilisearch. It includes a dashboard with chat and merchandising rules, built-in infrastructure and performance monitoring with alerts, one-click or automatic upgrades, and an enterprise SLA. [See how it compares](#ready-for-more-try-meilisearch-cloud).
 
 ## What you get
 
@@ -73,9 +73,9 @@ This template is a great way to try open-source Meilisearch on infrastructure yo
 | | This template on Render | Meilisearch Cloud |
 | --- | --- | --- |
 | **Setup** | One-click Blueprint | Create a project in the Cloud dashboard |
-| **Upgrades** | Manual: snapshot, change the image tag, redeploy, watch the upgrade task | One click from the dashboard |
+| **Upgrades** | Manual: snapshot, change the image tag, redeploy, watch the upgrade task | One click from the dashboard, or turn on **automatic upgrades** to stay on the latest version |
 | **Backups** | Render disk snapshots and manual Meilisearch snapshots | Managed for you |
-| **Dashboard** | API and `curl` only (production mode disables the built-in preview) | Manage indexes, settings and API keys, preview search, **chat** with your data, and set **search rules** to pin and promote results for merchandising |
+| **Dashboard** | API and `curl` only (production mode disables the built-in preview) | Full web UI for your project:<br>• Preview search and compare settings across all indexes<br>• Update any index setting without writing API calls<br>• Configure **embedders** for AI-powered search<br>• Create and manage **API keys**<br>• Restrict access with **IP allowlisting**<br>• Create **webhooks**<br>• **Chat** with your data<br>• Set **search rules** to pin and promote results for merchandising |
 | **Infrastructure monitoring** | Render's basic service metrics | Charts for **memory, storage, CPU, IOPS and throughput**, plus **alerts** |
 | **Performance insights** | None built in | **Search latency** charts, **indexing performance**, **bandwidth**, and **API usage reporting** |
 | **Scaling** | Resize the plan and disk yourself; limited to one instance | Change resources from the dashboard |
@@ -87,7 +87,8 @@ This template is a great way to try open-source Meilisearch on infrastructure yo
 - **Better results for your business.** Search rules let merchandising and product teams pin, promote and curate results without code changes. Chat gives users answers, not just links.
 - **Find problems before your users do.** Infrastructure charts and alerts show trouble early. Latency and indexing charts show exactly how search is performing.
 - **Know how search is used.** Bandwidth and API reporting show traffic and usage across your project.
-- **No more maintenance.** Upgrades are one click and backups are handled for you, so there's no snapshot, redeploy and task-watching routine.
+- **No more maintenance.** Upgrade in one click, or turn on automatic upgrades so every new Meilisearch release reaches you without any work. Backups are handled for you, so there's no snapshot, redeploy and task-watching routine.
+- **Configure everything from one place.** Index settings, embedders, API keys, IP allowlists and webhooks are all in the dashboard, so teammates can make changes without writing API calls.
 - **Guarantees you can rely on.** On Enterprise plans, the [service level agreement](https://www.meilisearch.com/service-level-agreement?utm_source=github&utm_medium=referral&utm_campaign=render-template&utm_content=sla) guarantees 99.9% monthly uptime, with service credits if it's missed.
 
 <p>
