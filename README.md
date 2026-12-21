@@ -137,14 +137,34 @@ If only other Render services in the same region call Meilisearch, change `type:
 
 ## Upgrading Meilisearch
 
-The image tag is pinned so Meilisearch is never upgraded by accident. A newer version has to upgrade the database on disk before it can open it. To upgrade:
+The image tag is pinned so Meilisearch is never upgraded by accident. A newer version has to upgrade the database on disk before it can open it. If you're skipping several versions, read the [release notes](https://github.com/meilisearch/meilisearch/releases) first, because your code may need changes.
 
-1. Back up with a snapshot: `curl -X POST "$MEILI_URL/snapshots" -H "Authorization: Bearer $MEILI_MASTER_KEY"`. Wait for the task to succeed.
-2. Add the environment variable `MEILI_UPGRADE_DB=true` to the service.
-3. Change the image tag in `render.yaml` (or the Dashboard) to the new version and deploy. Meilisearch upgrades the database when it starts.
-4. Once the service is live, remove `MEILI_UPGRADE_DB`.
+1. **Take a snapshot.** Database upgrades aren't atomic, so back up first:
 
-Database upgrades aren't atomic, so always take the snapshot first. See [Update to the latest Meilisearch version](https://www.meilisearch.com/docs/resources/migration/updating) for details and rollback steps.
+   ```bash
+   curl -X POST "$MEILI_URL/snapshots" -H "Authorization: Bearer $MEILI_MASTER_KEY"
+   ```
+
+   Wait until the returned task's status is `succeeded`.
+
+2. **Change the version and turn on the upgrade together.** In the Render Dashboard, set the image to the new tag under **Settings → Image**, and add the environment variable `MEILI_UPGRADE_DB=true`. Save both changes before deploying, so Render restarts the service only once. (If you deployed from your own fork, you can make the same changes in `render.yaml` instead.)
+
+3. **Wait for the upgrade task.** When the new version starts, it creates an `UpgradeDatabase` task. The service shows as live while the task runs. Searches keep working during the upgrade, but new writes wait in the queue until it finishes. Check progress with:
+
+   ```bash
+   curl "$MEILI_URL/tasks?types=UpgradeDatabase" -H "Authorization: Bearer $MEILI_MASTER_KEY"
+   ```
+
+   The upgrade is done when the task's status is `succeeded`.
+
+You can leave `MEILI_UPGRADE_DB` set. Removing it triggers another redeploy, and therefore a little more downtime.
+
+### If the upgrade fails
+
+- **Roll back:** cancel the `UpgradeDatabase` task with `POST /tasks/cancel?uids=<taskUid>`, which restores the database to its state before the upgrade. Then set the image back to the previous tag.
+- **Restore from the snapshot:** if you're upgrading to v1.14 or older, cancelling can't roll back, so restore your snapshot instead. In the Dashboard **Shell**, move `/meili_data/data.ms` aside. Then set `MEILI_IMPORT_SNAPSHOT=/meili_data/snapshots/data.ms.snapshot` and redeploy on the previous tag. Remove the variable once the service is back.
+
+See [Update to the latest Meilisearch version](https://www.meilisearch.com/docs/resources/migration/updating) and [Snapshots](https://www.meilisearch.com/docs/learn/data_backup/snapshots) for full details.
 
 ## Notes
 
