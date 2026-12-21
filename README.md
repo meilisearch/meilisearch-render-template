@@ -13,7 +13,7 @@ Deploy **[Meilisearch](https://www.meilisearch.com/)**, the fast open-source sea
 </div>
 
 > [!TIP]
-> **Want a managed option instead?** [Meilisearch Cloud](https://www.meilisearch.com/cloud?utm_source=github&utm_medium=referral&utm_campaign=render-template&utm_content=top-tip) runs Meilisearch for you, with a web dashboard, managed upgrades and backups, and monitoring built in. [Compare the two options below](#ready-for-more-try-meilisearch-cloud).
+> **Running search in production?** [Meilisearch Cloud](https://www.meilisearch.com/cloud?utm_source=github&utm_medium=referral&utm_campaign=render-template&utm_content=top-tip) is the fully managed way to run Meilisearch. It includes a dashboard with chat and merchandising rules, built-in infrastructure and performance monitoring with alerts, one-click upgrades, and an enterprise SLA. [See how it compares](#ready-for-more-try-meilisearch-cloud).
 
 ## What you get
 
@@ -66,20 +66,33 @@ curl -s -X POST "$MEILI_URL/indexes/movies/search" \
 
 ## Ready for more? Try Meilisearch Cloud
 
-This template is a quick way to run open-source Meilisearch on infrastructure you control. But you are the operator: you size the instance, plan upgrades, manage backups and keys, and watch for problems.
+This template is a great way to try open-source Meilisearch on infrastructure you control. But it makes you the operator: you size the instance, plan upgrades, take backups, manage keys, and find out about problems when your users do.
 
-**[Meilisearch Cloud](https://www.meilisearch.com/cloud?utm_source=github&utm_medium=referral&utm_campaign=render-template&utm_content=comparison)** is the fully managed version, built by the team that makes Meilisearch. It's the natural next step when search becomes part of your product.
+**[Meilisearch Cloud](https://www.meilisearch.com/cloud?utm_source=github&utm_medium=referral&utm_campaign=render-template&utm_content=comparison)** removes that work. It's built and run by the team that makes Meilisearch, and it gives you tools you can't get from a self-hosted instance. When search becomes part of your product, it's the strongest way to run it.
 
 | | This template on Render | Meilisearch Cloud |
 | --- | --- | --- |
 | **Setup** | One-click Blueprint | Create a project in the Cloud dashboard |
-| **Upgrades** | Manual: snapshot, change the image tag, redeploy | Managed for you |
+| **Upgrades** | Manual: snapshot, change the image tag, redeploy, watch the upgrade task | One click from the dashboard |
 | **Backups** | Render disk snapshots and manual Meilisearch snapshots | Managed for you |
-| **Dashboard** | API and `curl` only (production mode disables the built-in preview) | Web dashboard for indexes, settings, API keys and search preview |
-| **Monitoring** | Render service metrics | Search analytics and monitoring for your project |
-| **Scaling** | Resize the plan and disk yourself; one instance per disk | Pick and change resources from the dashboard |
-| **Team access** | Shared master key | Invite teammates to your organization |
-| **Support** | Community | Support from the Meilisearch team |
+| **Dashboard** | API and `curl` only (production mode disables the built-in preview) | Manage indexes, settings and API keys, preview search, **chat** with your data, and set **search rules** to pin and promote results for merchandising |
+| **Infrastructure monitoring** | Render's basic service metrics | Charts for **memory, storage, CPU, IOPS and throughput**, plus **alerts** |
+| **Performance insights** | None built in | **Search latency** charts, **indexing performance**, **bandwidth**, and **API usage reporting** |
+| **Scaling** | Resize the plan and disk yourself; limited to one instance | Change resources from the dashboard |
+| **Team access** | One shared master key | Invite teammates to your organization |
+| **Support** | Community | Support from the Meilisearch team. Enterprise plans include a [**99.9% uptime SLA**](https://www.meilisearch.com/service-level-agreement?utm_source=github&utm_medium=referral&utm_campaign=render-template&utm_content=sla) and a **1-hour response** to urgent issues, 24/7 |
+
+### Why teams move to Cloud
+
+- **Better results for your business.** Search rules let merchandising and product teams pin, promote and curate results without code changes. Chat gives users answers, not just links.
+- **Find problems before your users do.** Infrastructure charts and alerts show trouble early. Latency and indexing charts show exactly how search is performing.
+- **Know how search is used.** Bandwidth and API reporting show traffic and usage across your project.
+- **No more maintenance.** Upgrades are one click and backups are handled for you, so there's no snapshot, redeploy and task-watching routine.
+- **Guarantees you can rely on.** On Enterprise plans, the [service level agreement](https://www.meilisearch.com/service-level-agreement?utm_source=github&utm_medium=referral&utm_campaign=render-template&utm_content=sla) guarantees 99.9% monthly uptime, with service credits if it's missed.
+
+<p>
+  <a href="https://www.meilisearch.com/cloud?utm_source=github&utm_medium=referral&utm_campaign=render-template&utm_content=cta-button"><strong>Start with Meilisearch Cloud →</strong></a>
+</p>
 
 ### Moving from Render to Meilisearch Cloud
 
@@ -109,10 +122,6 @@ curl -X POST "$MEILI_URL/export" \
 The call returns a task. Check `GET /tasks/<taskUid>` until its status is `succeeded`. See [Export data to another instance](https://www.meilisearch.com/docs/capabilities/indexing/how_to/export_data).
 
 Pause writes to your Render instance during the move so no changes are missed. After that, your application code keeps working because the API is the same. You only swap in the Cloud URL and API keys. For the full walkthrough, see [Migrating to Meilisearch Cloud](https://www.meilisearch.com/docs/resources/migration/migrating_cloud).
-
-<p>
-  <a href="https://www.meilisearch.com/cloud?utm_source=github&utm_medium=referral&utm_campaign=render-template&utm_content=cta-button"><strong>Start with Meilisearch Cloud →</strong></a>
-</p>
 
 ## Configuration
 
