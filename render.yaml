@@ -39,8 +39,6 @@ services:
         value: "7700"
       - key: MEILI_DB_PATH
         value: /meili_data/data.ms
-      - key: MEILI_DUMP_DIR
-        value: /meili_data/dumps
       - key: MEILI_SNAPSHOT_DIR
         value: /meili_data/snapshots
       - key: MEILI_NO_ANALYTICS

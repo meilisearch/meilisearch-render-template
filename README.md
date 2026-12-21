@@ -20,7 +20,7 @@ Deploy **[Meilisearch](https://www.meilisearch.com/)**, the fast open-source sea
 | Resource | Type | Plan | Notes |
 | --- | --- | --- | --- |
 | `meilisearch` | Web service (`runtime: image`) | **starter** | `getmeili/meilisearch:v1.60.2`, public HTTPS URL, health check on `/health` |
-| `meilisearch-data` | [Render Disk](https://render.com/docs/disks) | 1 GB | Mounted at `/meili_data` (database, dumps, snapshots) |
+| `meilisearch-data` | [Render Disk](https://render.com/docs/disks) | 1 GB | Mounted at `/meili_data` (database and snapshots) |
 
 The default region is **oregon** and preview environments are off. Meilisearch runs with `MEILI_ENV=production`, so every request except `/health` needs an API key.
 
@@ -73,8 +73,8 @@ This template is a quick way to run open-source Meilisearch on infrastructure yo
 | | This template on Render | Meilisearch Cloud |
 | --- | --- | --- |
 | **Setup** | One-click Blueprint | Create a project in the Cloud dashboard |
-| **Upgrades** | Manual: dump, change the image tag, re-import | Managed for you |
-| **Backups** | Render disk snapshots and manual dumps | Managed for you |
+| **Upgrades** | Manual: snapshot, change the image tag, redeploy | Managed for you |
+| **Backups** | Render disk snapshots and manual Meilisearch snapshots | Managed for you |
 | **Dashboard** | API and `curl` only (production mode disables the built-in preview) | Web dashboard for indexes, settings, API keys and search preview |
 | **Monitoring** | Render service metrics | Search analytics and monitoring for your project |
 | **Scaling** | Resize the plan and disk yourself; one instance per disk | Pick and change resources from the dashboard |
@@ -83,7 +83,7 @@ This template is a quick way to run open-source Meilisearch on infrastructure yo
 
 ### Moving from Render to Meilisearch Cloud
 
-Already running this template? You can move your data straight to Meilisearch Cloud over the network, with no dump files to copy. Both options need Meilisearch v1.16 or later, which this template already uses. You also need your Render service URL and your master key, or an API key with the `export` action.
+Already running this template? You can move your data straight to Meilisearch Cloud over the network. Both options need Meilisearch v1.16 or later, which this template already uses. You also need your Render service URL and your master key, or an API key with the `export` action.
 
 **Option 1: Meilisearch CLI `teleport` (easiest).** One interactive command signs you in to Meilisearch Cloud (or creates an account), creates a project, and sends your indexes there:
 
@@ -124,7 +124,7 @@ Set all configuration through environment variables in [`render.yaml`](./render.
 | `MEILI_ENV` | `production` | Enforces authentication and disables the built-in search preview |
 | `MEILI_HTTP_ADDR` / `PORT` | `0.0.0.0:7700` / `7700` | Meilisearch listens on 7700, and Render routes public traffic there |
 | `MEILI_DB_PATH` | `/meili_data/data.ms` | Keeps the database on the persistent disk |
-| `MEILI_DUMP_DIR` / `MEILI_SNAPSHOT_DIR` | `/meili_data/dumps` / `/meili_data/snapshots` | Keeps backups on the disk |
+| `MEILI_SNAPSHOT_DIR` | `/meili_data/snapshots` | Keeps snapshots on the disk |
 | `MEILI_NO_ANALYTICS` | `true` | Opts out of telemetry |
 
 ### Sizing
@@ -137,18 +137,19 @@ If only other Render services in the same region call Meilisearch, change `type:
 
 ## Upgrading Meilisearch
 
-The image tag is pinned. A Meilisearch database only opens with the version that created it, so changing the tag without migrating can stop the service from starting. To upgrade:
+The image tag is pinned so Meilisearch is never upgraded by accident. A newer version has to upgrade the database on disk before it can open it. To upgrade:
 
-1. Create a dump: `curl -X POST "$MEILI_URL/dumps" -H "Authorization: Bearer $MEILI_MASTER_KEY"`, then wait for the task to succeed.
-2. Change the image tag in `render.yaml` (or the Dashboard) to the new version.
-3. Start the new version from the dump. Use the Dashboard **Shell** or a one-off deploy to set `MEILI_IMPORT_DUMP=/meili_data/dumps/<file>.dump` after moving the old `data.ms` aside. Remove that variable once the import succeeds.
+1. Back up with a snapshot: `curl -X POST "$MEILI_URL/snapshots" -H "Authorization: Bearer $MEILI_MASTER_KEY"`. Wait for the task to succeed.
+2. Add the environment variable `MEILI_UPGRADE_DB=true` to the service.
+3. Change the image tag in `render.yaml` (or the Dashboard) to the new version and deploy. Meilisearch upgrades the database when it starts.
+4. Once the service is live, remove `MEILI_UPGRADE_DB`.
 
-Recent versions also support [dumpless upgrades](https://www.meilisearch.com/docs/learn/update_and_migration/updating) with `MEILI_EXPERIMENTAL_DUMPLESS_UPGRADE=true`. Take a dump first anyway.
+Database upgrades aren't atomic, so always take the snapshot first. See [Update to the latest Meilisearch version](https://www.meilisearch.com/docs/resources/migration/updating) for details and rollback steps.
 
 ## Notes
 
 - **Brief downtime on deploys**: Render can't run zero-downtime deploys for services with a disk, so each redeploy restarts Meilisearch.
-- **Backups**: Render takes daily disk snapshots. For portable backups, create Meilisearch [dumps](https://www.meilisearch.com/docs/learn/data_backup/dumps) or [snapshots](https://www.meilisearch.com/docs/learn/data_backup/snapshots).
+- **Backups**: Render takes daily disk snapshots. You can also create Meilisearch [snapshots](https://www.meilisearch.com/docs/learn/data_backup/snapshots).
 - **Single instance**: a service with an attached disk can't scale beyond one instance.
 
 ## License
