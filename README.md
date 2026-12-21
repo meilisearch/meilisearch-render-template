@@ -162,7 +162,7 @@ You can leave `MEILI_UPGRADE_DB` set. Removing it triggers another redeploy, and
 ### If the upgrade fails
 
 - **Roll back:** cancel the `UpgradeDatabase` task with `POST /tasks/cancel?uids=<taskUid>`, which restores the database to its state before the upgrade. Then set the image back to the previous tag.
-- **Restore from the snapshot:** if you're upgrading to v1.14 or older, cancelling can't roll back, so restore your snapshot instead. In the Dashboard **Shell**, move `/meili_data/data.ms` aside. Then set `MEILI_IMPORT_SNAPSHOT=/meili_data/snapshots/data.ms.snapshot` and redeploy on the previous tag. Remove the variable once the service is back.
+- **Restore from the snapshot:** if the rollback doesn't work, or the database is damaged, restore the snapshot you took in step 1. In the Dashboard **Shell**, move `/meili_data/data.ms` aside. Then set `MEILI_IMPORT_SNAPSHOT=/meili_data/snapshots/data.ms.snapshot` and redeploy on the previous tag. Remove the variable once the service is back.
 
 See [Update to the latest Meilisearch version](https://www.meilisearch.com/docs/resources/migration/updating) and [Snapshots](https://www.meilisearch.com/docs/learn/data_backup/snapshots) for full details.
 
