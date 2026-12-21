@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+#
+# Meilisearch on Render: one-click template
+# Upstream: https://github.com/meilisearch/meilisearch
+# Image:    https://hub.docker.com/r/getmeili/meilisearch
+#
+# A single public web service running the official Meilisearch image,
+# with a persistent disk and a generated master key.
+#
+# The image tag is pinned on purpose. Meilisearch databases are tied to the
+# version that created them, so upgrade deliberately (see README → Upgrading).
+
+previews:
+  generation: "off"
+
+services:
+  - type: web
+    name: meilisearch
+    runtime: image
+    image:
+      url: docker.io/getmeili/meilisearch:v1.60.2
+    plan: starter
+    region: oregon
+    healthCheckPath: /health
+    disk:
+      name: meilisearch-data
+      mountPath: /meili_data
+      sizeGB: 1
+    envVars:
+      # Required in production mode. Render generates a random 256-bit value.
+      - key: MEILI_MASTER_KEY
+        generateValue: true
+      - key: MEILI_ENV
+        value: production
+      - key: MEILI_HTTP_ADDR
+        value: 0.0.0.0:7700
+      # Tells Render which port to route public traffic to.
+      - key: PORT
+        value: "7700"
+      - key: MEILI_DB_PATH
+        value: /meili_data/data.ms
+      - key: MEILI_DUMP_DIR
+        value: /meili_data/dumps
+      - key: MEILI_SNAPSHOT_DIR
+        value: /meili_data/snapshots
+      - key: MEILI_NO_ANALYTICS
+        value: "true"
