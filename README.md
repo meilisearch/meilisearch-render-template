@@ -13,7 +13,7 @@ Deploy **[Meilisearch](https://www.meilisearch.com/)**, the fast open-source sea
 </div>
 
 > [!TIP]
-> **Want a managed option instead?** [Meilisearch Cloud](https://www.meilisearch.com/cloud) runs Meilisearch for you, with a web dashboard, managed upgrades and backups, and monitoring built in. [Compare the two options below](#ready-for-more-try-meilisearch-cloud).
+> **Want a managed option instead?** [Meilisearch Cloud](https://www.meilisearch.com/cloud?utm_source=github&utm_medium=referral&utm_campaign=render-template&utm_content=top-tip) runs Meilisearch for you, with a web dashboard, managed upgrades and backups, and monitoring built in. [Compare the two options below](#ready-for-more-try-meilisearch-cloud).
 
 ## What you get
 
@@ -68,7 +68,7 @@ curl -s -X POST "$MEILI_URL/indexes/movies/search" \
 
 This template is a quick way to run open-source Meilisearch on infrastructure you control. But you are the operator: you size the instance, plan upgrades, manage backups and keys, and watch for problems.
 
-**[Meilisearch Cloud](https://www.meilisearch.com/cloud)** is the fully managed version, built by the team that makes Meilisearch. It's the natural next step when search becomes part of your product.
+**[Meilisearch Cloud](https://www.meilisearch.com/cloud?utm_source=github&utm_medium=referral&utm_campaign=render-template&utm_content=comparison)** is the fully managed version, built by the team that makes Meilisearch. It's the natural next step when search becomes part of your product.
 
 | | This template on Render | Meilisearch Cloud |
 | --- | --- | --- |
@@ -111,7 +111,7 @@ The call returns a task. Check `GET /tasks/<taskUid>` until its status is `succe
 Pause writes to your Render instance during the move so no changes are missed. After that, your application code keeps working because the API is the same. You only swap in the Cloud URL and API keys. For the full walkthrough, see [Migrating to Meilisearch Cloud](https://www.meilisearch.com/docs/resources/migration/migrating_cloud).
 
 <p>
-  <a href="https://www.meilisearch.com/cloud"><strong>Start with Meilisearch Cloud →</strong></a>
+  <a href="https://www.meilisearch.com/cloud?utm_source=github&utm_medium=referral&utm_campaign=render-template&utm_content=cta-button"><strong>Start with Meilisearch Cloud →</strong></a>
 </p>
 
 ## Configuration
