@@ -81,7 +81,34 @@ This template is a quick way to run open-source Meilisearch on infrastructure yo
 | **Team access** | Shared master key | Invite teammates to your organization |
 | **Support** | Community | Support from the Meilisearch team |
 
-Already running on Render? You can move your data with a [dump](https://www.meilisearch.com/docs/learn/data_backup/dumps): create one here, then import it into your Cloud project. Your application code keeps working because the API is the same. You only change the URL and API keys.
+### Moving from Render to Meilisearch Cloud
+
+Already running this template? You can move your data straight to Meilisearch Cloud over the network, with no dump files to copy. Both options need Meilisearch v1.16 or later, which this template already uses. You also need your Render service URL and your master key, or an API key with the `export` action.
+
+**Option 1: Meilisearch CLI `teleport` (easiest).** One interactive command signs you in to Meilisearch Cloud (or creates an account), creates a project, and sends your indexes there:
+
+```bash
+npm install -g @meilisearch/cli   # or: brew install meilisearch/tap/meili
+meili teleport
+```
+
+When it asks for the instance to move, give it your Render URL and key. See the [Meilisearch CLI quick start](https://www.meilisearch.com/docs/getting_started/cli) for other ways to install it.
+
+**Option 2: the export API.** If you already have a Cloud project, tell your Render instance to push its data straight to it:
+
+```bash
+curl -X POST "$MEILI_URL/export" \
+  -H "Authorization: Bearer $MEILI_MASTER_KEY" \
+  -H "Content-Type: application/json" \
+  --data '{
+    "url": "<your Cloud project URL>",
+    "apiKey": "<your Cloud project API key>"
+  }'
+```
+
+The call returns a task. Check `GET /tasks/<taskUid>` until its status is `succeeded`. See [Export data to another instance](https://www.meilisearch.com/docs/capabilities/indexing/how_to/export_data).
+
+Pause writes to your Render instance during the move so no changes are missed. After that, your application code keeps working because the API is the same. You only swap in the Cloud URL and API keys. For the full walkthrough, see [Migrating to Meilisearch Cloud](https://www.meilisearch.com/docs/resources/migration/migrating_cloud).
 
 <p>
   <a href="https://www.meilisearch.com/cloud"><strong>Start with Meilisearch Cloud →</strong></a>
